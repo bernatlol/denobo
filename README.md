@@ -1,39 +1,55 @@
-![Denobo Studio: haz mashups con tus canciones](docs/cabecera.png)
+<p align="center">
+  <img src="docs/cabecera.webp" width="100%" alt="Denobo Studio. Haz mashups con tus canciones">
+</p>
 
-# Denobo Studio
+<p align="center">
+  <a href="https://github.com/bernatlol/denobo/releases/latest/download/Denobo-Studio.exe"><img src="docs/descargar.png" width="300" alt="Descargar para Windows"></a>
+  &nbsp;
+  <a href="https://denobo.bernat.lol"><img src="docs/web.png" width="300" alt="Ver la página, denobo.bernat.lol"></a>
+</p>
 
-Denobo separa cada canción en **voz, batería, bajo y melodía** y te deja juntarlas como quieras: la voz de una con la música de otra, dos estribillos seguidos o lo que se te ocurra. Es un programa para Windows, gratis y de código abierto, y tus canciones no salen de tu PC.
+<p align="center">
+  Gratis · Windows 10 y 11 de 64 bits · Tus canciones no salen de tu PC<br>
+  <a href="#instalarlo">Cómo se instala</a> · <a href="CAMBIOS.md">Qué hay de nuevo</a> · <a href="#in-english">In English</a>
+</p>
 
-**[Descargar para Windows](https://github.com/bernatlol/denobo/releases/latest)** · [denobo.bernat.lol](https://denobo.bernat.lol) · [Qué hay de nuevo](CAMBIOS.md)
+<br>
 
-![El Montaje: las piezas de dos canciones en una línea de tiempo](web/denobo/capturas/montaje.webp)
+## Dos canciones entran, una sale
 
-## Tres maneras de hacer un mashup
+Denobo separa cada canción en **voz, batería, bajo y melodía**. Con esas piezas pones la voz de una sobre la música de otra, juntas dos estribillos o lo que se te ocurra.
 
-| | |
-|---|---|
-| **Directo** | Tocas como un DJ. Una canción en cada lado, y el teclado para poner, quitar y repetir trozos. Todo entra a tiempo aunque pulses un poco antes o después. |
-| **Simple** | Eliges dos canciones y Denobo monta el mashup. Escucha qué partes encajan y decide la velocidad, el tono y las entradas. |
-| **Montaje** | Colocas cada trozo donde quieres: arrastras, cortas, subes y bajas el volumen, y pones transiciones con un clic. |
+<img src="docs/como-funciona.webp" width="100%" alt="Animación: dos canciones se separan en voz, batería, bajo y melodía; la voz de una se junta con la música de la otra y el resultado sale en vídeo y en audio">
 
-Es el mismo mashup en los tres. Puedes empezar en Simple y terminarlo a mano en el Montaje.
+También encuentra el ritmo, el tono y las partes de cada canción, y te dice cuáles encajan entre sí. El resultado sale en MP3, WAV o vídeo.
 
-<table>
-<tr>
-<td><img src="web/denobo/capturas/directo.webp" alt="El modo Directo, con una canción en cada plato"></td>
-<td><img src="web/denobo/capturas/simple.webp" alt="El modo Simple, con un mashup hecho por Denobo"></td>
-</tr>
-</table>
+<br>
 
-Además:
+## Tres maneras de hacerlo
 
-- **Encuentra solo** el ritmo, el tono y las partes de cada canción (intro, verso, estribillo…), aunque la canción cambie de velocidad.
-- **Te dice qué canciones encajan** y te propone velocidad y tono. Tú decides si le haces caso.
-- **Exporta** en WAV o MP3, y en vídeo con el mashup moviéndose.
+### Directo: tocas como un DJ
+
+Una canción en cada lado y el teclado para quitar y poner piezas, saltar de parte y añadir efectos. Todo entra a tiempo aunque pulses un poco antes o después.
+
+<img src="docs/directo.webp" width="100%" alt="Modo Directo: dos canciones, una en cada lado, con sus piezas y sus partes en teclas">
+
+### Simple: Denobo monta el primero
+
+Eliges dos canciones y Denobo pone la velocidad, el tono, las partes y las transiciones. Si no te convence, le pides otra versión o cambias solo una parte.
+
+<img src="docs/simple.webp" width="100%" alt="Modo Simple: un mashup ya montado que dice, parte por parte, de qué canción son la voz y la música">
+
+### Montaje: cada trozo donde quieras
+
+Arrastras, cortas, subes y bajas el volumen y pones transiciones con un clic. Aquí se abre también lo que grabas en Directo y lo que sale de Simple, para rematarlo.
+
+<img src="docs/montaje.webp" width="100%" alt="Modo Montaje: las piezas de dos canciones colocadas en una línea de tiempo">
+
+<br>
 
 ## Instalarlo
 
-1. Descarga `Denobo-Studio.exe` de [la última versión](https://github.com/bernatlol/denobo/releases/latest) y ábrelo.
+1. [Descarga `Denobo-Studio.exe`](https://github.com/bernatlol/denobo/releases/latest/download/Denobo-Studio.exe) y ábrelo. No pide permisos de administrador.
 2. La primera vez, Denobo te pregunta con qué separar las canciones y lo descarga:
 
 | | Para quién | Descarga | Ocupa |
@@ -41,39 +57,51 @@ Además:
 | **Ligera** | Cualquier PC. Cada canción nueva tarda varios minutos | unos 550 MB | unos 840 MB |
 | **Completa** | PC con tarjeta NVIDIA de la serie GTX 16, RTX 20 o posterior. Mucho más rápida | unos 3,2 GB | unos 4,8 GB |
 
-Las dos hacen lo mismo, y puedes cambiar cuando quieras en **Ajustes › Descargas**. Después ya no hace falta internet.
+Las dos hacen lo mismo y puedes cambiar cuando quieras en **Ajustes › Descargas**. Después ya no hace falta internet.
 
-**Si Windows avisa** («Windows protegió su PC») es porque el programa es nuevo y no lleva una firma de pago. Pulsa *Más información* y *Ejecutar de todas formas*. Hazlo solo si lo has descargado de aquí. Algunos antivirus también se paran a mirarlo la primera vez.
+> **Si Windows avisa** («Windows protegió su PC»), es porque el programa es nuevo y no lleva una firma de pago. Pulsa *Más información* y *Ejecutar de todas formas*. Hazlo solo si lo has descargado de aquí. Algunos antivirus también se paran a mirarlo la primera vez.
 
-Hace falta Windows 10 u 11 de 64 bits.
+Denobo está en sus primeras versiones. Todavía no se ha probado en un Windows recién instalado ni en un PC sin tarjeta NVIDIA, y la descarga completa no se ha probado desde internet con este instalador. Si algo te falla, [cuéntalo](https://github.com/bernatlol/denobo/issues/new/choose).
 
 ## Tus canciones y tu privacidad
 
-- No hay cuenta, ni registro, ni estadísticas. El programa solo se conecta a internet para descargar lo de arriba, cuando se lo pides.
-- Las canciones las pones tú. Denobo no las busca ni las descarga, y aquí no se aceptan cambios que lo hagan.
+- **Tus canciones no salen de tu PC.** Se separan y se analizan ahí.
+- **No hay cuenta, registro ni estadísticas.** Denobo solo se conecta a internet para descargar lo que separa las canciones, cuando tú se lo pides.
+- **Las canciones las pones tú.** Denobo no las busca ni las descarga, y aquí no se aceptan cambios que lo hagan.
 - Usa música que tengas derecho a usar. Compartir un mashup puede necesitar el permiso de quien hizo las canciones.
 
 ## Cómo está hecho
 
-| Carpeta | Qué hay |
-|---|---|
-| [`app/`](app) | La pantalla y el motor de sonido: React, TypeScript y Web Audio |
-| [`servidor/`](servidor) | Lo que separa y analiza las canciones: Python, FastAPI y PyTorch. Solo escucha en tu propio PC |
-| [`windows/`](windows) | La ventana (`Denobo.exe`), el montaje y el instalador. Está explicado en [`windows/LEEME.md`](windows/LEEME.md) |
-| [`web/`](web/denobo) | La página denobo.bernat.lol |
+Una pantalla web y un servidor que solo escucha en tu propio PC, dentro de una ventana de Windows.
 
-Para arrancarlo desde el código, sigue [**docs/DESARROLLO.md**](docs/DESARROLLO.md).
+| Carpeta | Qué hay | Con qué |
+|---|---|---|
+| [`app/`](app) | La pantalla y el motor de sonido | TypeScript, React y Web Audio |
+| [`servidor/`](servidor) | Lo que separa y analiza las canciones | Python, FastAPI y PyTorch |
+| [`windows/`](windows) | La ventana y el instalador | C#, WebView2 e Inno Setup |
+| [`web/`](web/denobo) | La página denobo.bernat.lol | Un solo HTML |
 
 Separar la música es cosa de [Demucs](https://github.com/facebookresearch/demucs) (con [audio-separator](https://github.com/nomadkaraoke/python-audio-separator)); el ritmo, de [beat_this](https://github.com/CPJKU/beat_this); el tono, de [essentia.js](https://mtg.github.io/essentia.js/), y cambiar la velocidad sin estropear el sonido, de [signalsmith-stretch](https://signalsmith-audio.co.uk/code/stretch/). Sin ellos no habría Denobo.
 
+Para arrancarlo desde el código, [**docs/DESARROLLO.md**](docs/DESARROLLO.md). Para montar la aplicación de Windows, [windows/LEEME.md](windows/LEEME.md).
+
 ## Ayudar
 
-¿Algo falla o se te ocurre una mejora? [Abre un aviso](https://github.com/bernatlol/denobo/issues) y cuenta qué hacías y qué pasó. Para un cambio grande en el código, abre antes un aviso y lo hablamos. No subas canciones ni enlaces para descargarlas.
+¿Algo falla o se te ocurre una mejora? [Abre un aviso](https://github.com/bernatlol/denobo/issues/new/choose); no hace falta saber programar. Si quieres cambiar el código, empieza por [CONTRIBUTING.md](CONTRIBUTING.md). Los problemas de seguridad se avisan [en privado](SECURITY.md).
 
 ## Licencia
 
 El código de Denobo es libre, con la licencia [AGPL 3 o posterior](LICENSE): puedes usarlo, cambiarlo y compartirlo, y si repartes una versión tuya, su código tiene que estar también a la vista. Las piezas de otros y sus licencias están en [TERCEROS.md](TERCEROS.md). Los modelos de Demucs no tienen una licencia clara para uso comercial.
 
+<sub>Los nombres de canciones que se ven en las imágenes son inventados.</sub>
+
 ---
 
-**In English:** Denobo Studio is a free, open-source Windows app for making mashups. It splits your songs into vocals, drums, bass and melody on your own PC, then lets you mix them live, on a timeline or automatically. The app and its docs are in Spanish for now.
+## In English
+
+**Denobo Studio** is a free, open-source Windows app for making mashups with songs you already have. It splits each one into vocals, drums, bass and melody on your own PC, finds its tempo, key and sections, and lets you combine them in three ways: live with your keyboard, on a timeline, or with an automatic first draft that you can then edit. Export to MP3, WAV or video.
+
+- **[Download the installer](https://github.com/bernatlol/denobo/releases/latest/download/Denobo-Studio.exe)** · Windows 10 or 11, 64-bit. On first launch it downloads about 550 MB (any PC) or 3.2 GB (NVIDIA GTX 16, RTX 20 or later).
+- No account and no analytics. Your songs never leave your computer, and Denobo does not search for or download music.
+- The interface and the docs are **in Spanish only** for now.
+- Built with TypeScript, React, Python and Demucs. Licensed under [AGPL 3 or later](LICENSE).

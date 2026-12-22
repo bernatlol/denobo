@@ -1,5 +1,7 @@
 # La aplicación de Windows de Denobo Studio
 
+Esto es para montar la aplicación desde el código; para usarla basta [el instalador](../README.md#instalarlo). Antes hay que tener todo lo de [docs/DESARROLLO.md](../docs/DESARROLLO.md).
+
 `Denobo.exe` abre el estudio en su propia ventana. Al lado va la carpeta `motor`, con todo lo que necesita.
 
 ## Montarla

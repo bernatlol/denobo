@@ -1,5 +1,7 @@
 # Arrancar Denobo desde el código
 
+Para usar Denobo no hace falta nada de esto: [descarga el instalador](../README.md#instalarlo). Esta guía es para verlo por dentro o cambiarlo; lo que se le pide a un cambio está en [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 Está hecho y probado en Windows 11. El servidor y la pantalla no usan nada propio de Windows, pero en Linux y macOS no se han probado.
 
 ## Lo que hace falta
@@ -12,7 +14,8 @@ Está hecho y probado en Windows 11. El servidor y la pantalla no usan nada prop
 ## 1. La pantalla
 
 ```
-cd app
+git clone https://github.com/bernatlol/denobo.git
+cd denobo/app
 npm ci
 npx vite build
 ```
@@ -22,7 +25,7 @@ npx vite build
 ## 2. El servidor
 
 ```
-cd servidor
+cd ../servidor
 py -3.11 -m venv .venv
 ```
 
@@ -46,8 +49,9 @@ Y después, el resto:
 
 ## 3. Encenderlo
 
+En `servidor/`:
+
 ```
-cd servidor
 .venv\Scripts\python -m estudio
 ```
 

@@ -1,0 +1,16 @@
+name: Tengo una idea
+description: Algo que te gustaría poder hacer, o que se podría hacer más fácil.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué querías hacer?
+      description: El momento en el que lo echaste en falta.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Cómo te lo imaginas?
+      description: Con palabras, un dibujo o una captura con garabatos. Vale cualquier cosa.

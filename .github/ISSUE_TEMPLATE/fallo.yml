@@ -1,0 +1,50 @@
+name: Algo falla
+description: Denobo hace algo que no debería, o no hace lo que esperabas.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Cuéntalo con tus palabras. No subas canciones ni enlaces para descargarlas.
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué estabas haciendo y qué pasó?
+      description: Paso a paso, si te acuerdas. Una captura ayuda mucho; puedes pegarla aquí.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: ¿Qué esperabas que pasara?
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Denobo
+      description: Sale en Windows, en Configuración › Aplicaciones › Aplicaciones instaladas.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: motor
+    attributes:
+      label: ¿Qué descarga usas?
+      description: Está en Ajustes › Descargas.
+      options:
+        - Ligera (cualquier PC)
+        - Completa (NVIDIA)
+        - No lo sé
+        - La arranco desde el código
+  - type: input
+    id: pc
+    attributes:
+      label: Tu PC
+      description: Windows 10 u 11 y, si lo sabes, la tarjeta gráfica.
+      placeholder: Windows 11, RTX 3060
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro de errores (opcional)
+      description: >
+        Está en %LOCALAPPDATA%\Denobo Studio\logs\servidor.log (pega esa ruta en la barra del Explorador).
+        Antes de copiarlo, léelo y borra lo que no quieras enseñar: puede llevar nombres de tus canciones o de tus carpetas.
+      render: text
