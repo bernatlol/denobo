@@ -1,0 +1,291 @@
+/* ------------------------------------------------------------ elegir */
+.elegir {
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+	width: min(760px, 100%);
+	margin: 0 auto;
+	padding: 44px 20px 30px;
+}
+.titular h2,
+.montando h2 {
+	margin: 0 0 6px;
+	font-size: 1.55em;
+	line-height: 1.2;
+}
+.titular p,
+.montando p {
+	margin: 0;
+}
+.dos {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+.dos > :not(span, :last-child) {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+.dos :global(.primario) {
+	min-height: 42px;
+}
+.sugeridas {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.sugeridas h3 {
+	margin: 0 0 4px;
+	font-size: 0.95em;
+	font-weight: 600;
+	color: var(--mu);
+}
+.pareja {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 14px;
+	padding: 12px 15px;
+	text-align: left;
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	background: var(--boton-fondo);
+	box-shadow: var(--relieve);
+	transition: filter 0.12s;
+}
+.pareja > :global(.suave) {
+	font-size: 0.88em;
+	margin-left: auto;
+}
+.pareja:hover {
+	filter: brightness(1.14);
+}
+.montando {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 70px 0;
+	text-align: center;
+}
+.barritas {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 54px;
+}
+.barritas i {
+	width: 9px;
+	height: 100%;
+	border-radius: 3px;
+	background: var(--acento);
+	animation: barrita 0.9s ease-in-out infinite alternate;
+	animation-delay: calc(var(--i) * -0.23s);
+}
+@keyframes barrita {
+	from {
+		transform: scaleY(0.2);
+	}
+}
+
+/* ------------------------------------------------------------ hecho */
+.hecho {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	width: min(1240px, 100%);
+	margin: 0 auto;
+	padding: 26px 24px;
+}
+.mandos {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 18px;
+}
+.play {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 170px;
+	min-height: 48px;
+	padding: 0 20px;
+	border: 1px solid var(--enc-borde);
+	border-radius: var(--radio-grande);
+	background: var(--enc-fondo);
+	box-shadow: var(--enc-sombra);
+	color: var(--sobre-acento);
+	font-size: 1.08em;
+	font-weight: 700;
+}
+.play:hover:not(:disabled) {
+	filter: brightness(1.06);
+}
+.tiempo {
+	font-size: 1.15em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.version {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-left: auto;
+}
+.version > span {
+	min-width: 5.4em;
+	text-align: center;
+	font-weight: 600;
+}
+.franja {
+	display: flex;
+	gap: 10px;
+	padding: 14px;
+	background: color-mix(in srgb, var(--p0), #000 22%);
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	box-shadow: var(--hundido-suave);
+}
+.leyenda {
+	display: grid;
+	grid-template-rows: 24px 58px 58px;
+	gap: 4px;
+	align-items: center;
+	color: var(--mu);
+	font-size: 0.9em;
+	font-weight: 600;
+}
+.bloques {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	gap: 3px;
+}
+.bloque {
+	flex: 1 1 0;
+	min-width: 0;
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: 24px 58px 58px;
+	gap: 4px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radio);
+	background: none;
+	text-align: left;
+	outline-offset: 3px;
+}
+.tituloBloque {
+	align-self: center;
+	padding-left: 3px;
+	color: var(--mu);
+	font-size: 0.86em;
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.bloque:hover .tituloBloque,
+.bloque[aria-pressed="true"] .tituloBloque {
+	color: var(--tx);
+}
+.tira {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 0 9px;
+	border-radius: var(--radio);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--c), #fff 14%), var(--c));
+	color: #15181a;
+	font-size: 0.86em;
+	font-weight: 700;
+	line-height: 1.15;
+	overflow: hidden;
+	transition: filter 0.12s;
+}
+.tira > span {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+@container (max-width: 90px) {
+	.tira {
+		padding: 0 6px;
+		font-size: 0.74em;
+	}
+}
+.tira[data-callada="true"] {
+	background: #ffffff0a;
+}
+.tira[data-floja="true"] {
+	background: color-mix(in srgb, var(--c), var(--p0) 62%);
+	color: var(--tx);
+}
+.bloque:hover .tira {
+	filter: brightness(1.1);
+}
+.bloque[aria-pressed="true"] .tira {
+	box-shadow: inset 0 0 0 2px #fff;
+}
+.raya {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -1px;
+	width: 2px;
+	background: var(--acento);
+	pointer-events: none;
+}
+.parte {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	min-height: 40px;
+	margin-top: -4px;
+}
+.parte p {
+	margin: 0;
+}
+.aviso {
+	margin: 0;
+	padding: 10px 14px;
+	border-left: 3px solid var(--nivel-fuerte);
+	background: #ffffff0a;
+	border-radius: var(--radio);
+}
+.deseos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+	gap: 16px 22px;
+}
+.deseo {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	min-width: 0;
+}
+.deseo > span {
+	font-weight: 600;
+	font-size: 0.93em;
+}
+.deseo button {
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	line-height: 1.15;
+	font-size: 0.92em;
+}
+.hecho2 {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 20px;
+	margin: 0;
+	font-size: 0.93em;
+}

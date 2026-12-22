@@ -1,0 +1,726 @@
+/* Ventana de Ajustes: apartados a la izquierda con una luz que se desliza al elegido, y a la derecha los
+   ajustes enseñando cómo quedan. Todo se mueve con transform y opacity, sin brillos de más de 3 px. */
+
+.cuerpo {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 18px;
+	/* Alto fijo: cambiar de apartado no hace saltar la ventana */
+	height: min(540px, calc(100vh - 190px));
+	min-height: 0;
+}
+
+/* ---------------------------------------------------------------- apartados */
+.menu {
+	--alto: 50px;
+	--hueco: 4px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--hueco);
+	padding: 6px;
+	border-radius: var(--radio-grande);
+	background: color-mix(in srgb, var(--p0), #000 18%);
+	border: 1px solid var(--ln);
+	box-shadow: var(--hundido-suave);
+	isolation: isolate;
+}
+/* La luz del apartado elegido: se desliza con un rebote */
+.luz {
+	position: absolute;
+	left: 6px;
+	right: 6px;
+	top: 6px;
+	height: var(--alto);
+	z-index: -1;
+	border-radius: var(--radio);
+	background: var(--enc-fondo);
+	border: 1px solid var(--enc-borde);
+	box-shadow: var(--enc-sombra);
+	transform: translateY(calc(var(--n) * (var(--alto) + var(--hueco))));
+	transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.45, 1);
+}
+.apartado {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	height: var(--alto);
+	padding: 0 12px;
+	border: 0;
+	border-radius: var(--radio);
+	background: none;
+	color: var(--mu);
+	text-align: left;
+	transition:
+		color 0.2s,
+		background 0.2s,
+		transform 0.12s;
+}
+.apartado:hover:not([aria-selected="true"]) {
+	color: var(--tx);
+	background: #ffffff0c;
+}
+.apartado:hover:not([aria-selected="true"]) .icoApartado {
+	transform: translateX(2px) rotate(-6deg);
+}
+.apartado:active {
+	transform: scale(0.97);
+}
+.apartado[aria-selected="true"] {
+	color: var(--sobre-acento);
+}
+.apartado:focus-visible {
+	outline-offset: -2px;
+}
+.icoApartado {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 30px;
+	height: 30px;
+	border-radius: var(--radio);
+	background: #00000026;
+	transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.45, 1);
+}
+.apartado[aria-selected="true"] .icoApartado {
+	background: #00000022;
+	animation: saltito 0.45s cubic-bezier(0.3, 1.5, 0.45, 1);
+}
+@keyframes saltito {
+	35% {
+		transform: scale(1.18) rotate(-8deg);
+	}
+}
+.textoApartado {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+	font-weight: 700;
+}
+.resumen {
+	font-size: 0.78em;
+	font-weight: 500;
+	opacity: 0.75;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Cada icono hace lo suyo al estar elegido */
+.gota {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.apartado[aria-selected="true"] .gota {
+	animation: gota 1.8s ease-in-out infinite;
+}
+.apartado[aria-selected="true"] .gota:nth-of-type(2) {
+	animation-delay: 0.2s;
+}
+.apartado[aria-selected="true"] .gota:nth-of-type(3) {
+	animation-delay: 0.4s;
+}
+@keyframes gota {
+	0%,
+	60%,
+	100% {
+		transform: scale(1);
+	}
+	30% {
+		transform: scale(1.5);
+	}
+}
+.bote {
+	transform-box: fill-box;
+	transform-origin: center bottom;
+}
+.apartado[aria-selected="true"] .bote {
+	animation: bote 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+.apartado[aria-selected="true"] .estela {
+	animation: estela 0.9s ease-out infinite;
+}
+@keyframes bote {
+	0%,
+	100% {
+		transform: translateY(0) scale(1.08, 0.9);
+	}
+	45% {
+		transform: translateY(-2.5px) scale(0.95, 1.05);
+	}
+}
+@keyframes estela {
+	50% {
+		opacity: 0.2;
+	}
+}
+.apartado[aria-selected="true"] .ola1,
+.apartado[aria-selected="true"] .ola2 {
+	animation: ola 1.2s ease-out infinite;
+}
+.apartado[aria-selected="true"] .ola2 {
+	animation-delay: 0.2s;
+}
+@keyframes ola {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.15;
+	}
+}
+.disco {
+	transform-origin: 9px 9px;
+}
+.apartado[aria-selected="true"] .disco {
+	animation: girar 2.4s linear infinite;
+}
+@keyframes girar {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---------------------------------------------------------------- panel */
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	min-height: 0;
+	overflow: hidden auto;
+	padding: 2px 8px 8px 2px;
+}
+/* Al cambiar de apartado, los bloques entran de lado uno detrás de otro */
+.panel > * {
+	animation: entra 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+.panel > :nth-child(2) {
+	animation-delay: 60ms;
+}
+.panel > :nth-child(3) {
+	animation-delay: 120ms;
+}
+@keyframes entra {
+	from {
+		opacity: 0;
+		transform: translateX(14px);
+	}
+}
+.bloque {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.tituloBloque {
+	margin: 0;
+	font-size: 0.78em;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mu);
+}
+.ayuda {
+	margin: 0;
+	font-size: 0.86em;
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--mu);
+}
+
+/* ---------------------------------------------------------------- tarjetas */
+.temas {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+.letras {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+.letra {
+	font-family: var(--fuente);
+	gap: 2px !important;
+}
+.letraGrande {
+	font-size: 1.9em;
+	font-weight: 600;
+	line-height: 1.15;
+}
+.letraNombre {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 22px;
+	font-weight: 700;
+}
+.aa {
+	display: grid;
+	place-items: center;
+	height: 30px;
+	line-height: 1;
+}
+.pregunta {
+	margin: 6px 0 -4px;
+	font-weight: 600;
+}
+.caja {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 14px;
+	padding: 14px 16px;
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--p0), var(--p1) 50%);
+}
+.caja > :global(.mini) {
+	align-self: flex-end;
+}
+/* Una fila con su texto a la izquierda y el control a la derecha */
+.linea {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 14px;
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--p0), var(--p1) 50%);
+}
+.lineaControl {
+	flex: 0 0 230px;
+	min-width: 0;
+}
+.dos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+.tarjeta {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	padding: 10px 10px 11px;
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: var(--boton-fondo);
+	box-shadow: var(--boton-sombra);
+	color: var(--tx);
+	text-align: left;
+	transition:
+		transform 0.22s cubic-bezier(0.3, 1.4, 0.45, 1),
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+.tarjeta:hover {
+	transform: translateY(-3px);
+	border-color: color-mix(in srgb, var(--acento), var(--ln) 60%);
+}
+.tarjeta:active {
+	transform: translateY(0) scale(0.98);
+}
+.tarjeta:is([aria-pressed="true"], [aria-checked="true"]) {
+	border-color: var(--acento);
+	box-shadow:
+		var(--relieve),
+		0 0 0 1px var(--acento),
+		0 0 3px var(--acento-brillo);
+}
+.tarjetaNombre {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-weight: 700;
+}
+.elegido {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--enc-fondo);
+	color: var(--sobre-acento);
+	animation: elegido 0.4s cubic-bezier(0.3, 1.6, 0.45, 1);
+}
+@keyframes elegido {
+	from {
+		transform: scale(0) rotate(-90deg);
+	}
+}
+
+/* ---------------------------------------------------------------- muestra de un tema */
+.muestra {
+	position: relative;
+	display: grid;
+	grid-template-rows: 16% 1fr;
+	aspect-ratio: 16 / 8;
+	overflow: hidden;
+	border-radius: var(--radio);
+	background: var(--m-bg);
+	border: 1px solid #0006;
+}
+.muestraCab {
+	display: flex;
+	align-items: center;
+	gap: 5%;
+	padding: 0 5%;
+	background: var(--m-p2);
+}
+.muestraLogo {
+	width: 6%;
+	aspect-ratio: 1;
+	border-radius: 1px;
+	background: var(--m-acento);
+}
+.muestraNombre {
+	width: 22%;
+	height: 26%;
+	border-radius: 2px;
+	background: #ffffff55;
+}
+.muestraBoton {
+	margin-left: auto;
+	width: 18%;
+	height: 52%;
+	border-radius: 2px;
+	background: var(--m-acento);
+}
+.muestraPistas {
+	display: grid;
+	grid-template-rows: repeat(4, 1fr);
+	gap: 6%;
+	padding: 6% 4%;
+}
+.muestraFila {
+	position: relative;
+	border-radius: 2px;
+	background: var(--m-p1);
+}
+.muestraTrozo {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--c), transparent 45%);
+	border-top: 2px solid var(--c);
+	transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.45, 1);
+	transition-delay: var(--r);
+}
+/* Al pasar el ratón, los trozos se recolocan un poco, como si alguien estuviera montando */
+.tarjeta:hover .muestraTrozo:nth-child(odd) {
+	transform: translateX(6px);
+}
+.tarjeta:hover .muestraTrozo:nth-child(even) {
+	transform: translateX(-5px);
+}
+.muestraRaya {
+	position: absolute;
+	top: 16%;
+	bottom: 0;
+	left: 30%;
+	width: 2px;
+	background: var(--m-acento);
+}
+/* El tema elegido suena: la raya avanza sin parar */
+.tarjeta[aria-pressed="true"] .muestraRaya {
+	animation: raya 3.2s linear infinite;
+}
+@keyframes raya {
+	from {
+		left: 2%;
+	}
+	to {
+		left: 98%;
+	}
+}
+
+/* Escenario del logo: una pantallita oscura donde la D se mueve sola */
+.escenario {
+	display: grid;
+	place-items: center;
+	height: 92px;
+	border-radius: var(--radio);
+	background:
+		radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--acento), transparent 92%), transparent 70%),
+		color-mix(in srgb, var(--p0), #000 25%);
+	box-shadow: var(--hundido-suave);
+}
+
+/* ---------------------------------------------------------------- interruptor */
+.fila {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	padding: 12px 14px;
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--p0), var(--p1) 50%);
+	color: var(--tx);
+	text-align: left;
+	transition:
+		background 0.2s,
+		transform 0.12s;
+}
+.fila:hover {
+	background: color-mix(in srgb, var(--p1), var(--p2) 40%);
+}
+.fila:active {
+	transform: scale(0.99);
+}
+.filaTexto {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1;
+	min-width: 0;
+}
+.filaTitulo {
+	font-weight: 700;
+}
+.interruptor {
+	position: relative;
+	flex: none;
+	width: 50px;
+	height: 28px;
+	border-radius: 14px;
+	border: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--p0), #000 30%);
+	box-shadow: var(--hundido-suave);
+	transition: background 0.25s;
+}
+.fila[aria-checked="true"] .interruptor {
+	background: var(--enc-fondo);
+	border-color: var(--enc-borde);
+}
+.bola {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: linear-gradient(180deg, #ffffff, #cfd4d8);
+	box-shadow:
+		0 1px 2px #0008,
+		inset 0 -1px 0 #0002;
+	transition: transform 0.36s cubic-bezier(0.3, 1.5, 0.45, 1);
+}
+.fila[aria-checked="true"] .bola {
+	transform: translateX(22px);
+}
+/* Al pulsar, la bola se estira un poco hacia donde va */
+.fila:active .bola {
+	transform: scaleX(1.2);
+}
+.fila[aria-checked="true"]:active .bola {
+	transform: translateX(20px) scaleX(1.2);
+}
+
+/* ---------------------------------------------------------------- segmentos con pastilla */
+.segmentos {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--cuantos), minmax(0, 1fr));
+	padding: 4px;
+	border-radius: var(--radio-grande);
+	background: color-mix(in srgb, var(--p0), #000 25%);
+	border: 1px solid var(--ln);
+	box-shadow: var(--hundido-suave);
+	isolation: isolate;
+}
+.pastilla {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 4px;
+	width: calc((100% - 8px) / var(--cuantos));
+	z-index: -1;
+	border-radius: var(--radio);
+	background: var(--enc-fondo);
+	border: 1px solid var(--enc-borde);
+	box-shadow: var(--enc-sombra);
+	transform: translateX(calc(var(--i) * 100%));
+	transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.45, 1);
+}
+.segmento {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-height: 44px;
+	padding: 7px 8px;
+	border: 0;
+	border-radius: var(--radio);
+	background: none;
+	color: var(--mu);
+	font-weight: 700;
+	transition:
+		color 0.2s,
+		transform 0.12s;
+}
+.segmento:hover:not([aria-checked="true"]) {
+	color: var(--tx);
+}
+.segmento:active {
+	transform: scale(0.96);
+}
+.segmento[aria-checked="true"] {
+	color: var(--sobre-acento);
+}
+.dibujo {
+	fill: currentColor;
+	overflow: visible;
+}
+.dibujoPunto {
+	fill: currentColor;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.segmento[aria-checked="true"] .dibujoPunto {
+	animation: punto 1s cubic-bezier(0.3, 1.5, 0.45, 1) infinite;
+}
+@keyframes punto {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	15% {
+		transform: scale(1.5);
+	}
+}
+/* Pasar página: la raya cruza y vuelve. En medio: se mueven los trozos. Sin seguir: la raya se va */
+[data-seguir] {
+	overflow: hidden;
+}
+.segmento[aria-checked="true"] [data-seguir="pagina"] .seguirRaya {
+	animation: pasa 1.8s linear infinite;
+}
+.segmento[aria-checked="true"] [data-seguir="centro"] .seguirTrozos {
+	animation: trozos 1.8s linear infinite alternate;
+}
+.segmento[aria-checked="true"] [data-seguir="no"] .seguirRaya {
+	animation: pasa 1.8s linear infinite;
+	--hasta: 60px;
+}
+@keyframes pasa {
+	to {
+		transform: translateX(var(--hasta, 40px));
+	}
+}
+@keyframes trozos {
+	from {
+		transform: translateX(10px);
+	}
+	to {
+		transform: translateX(-10px);
+	}
+}
+.segmento[aria-checked="true"] .plato {
+	animation: girar 2.4s linear infinite;
+}
+
+/* ---------------------------------------------------------------- volumen */
+.volumen {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 14px 16px;
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--p0), var(--p1) 50%);
+}
+.cifra {
+	min-width: 3.2ch;
+	font-family: var(--mono);
+	font-size: 2.2em;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--acento);
+	font-variant-numeric: tabular-nums;
+}
+.cifra small {
+	font-size: 0.45em;
+	margin-left: 2px;
+	color: var(--mu);
+}
+.volumenBarra {
+	flex: 1;
+	min-width: 0;
+}
+
+/* ---------------------------------------------------------------- medir el retraso */
+.medir {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: var(--radio-grande);
+	border: 1px dashed var(--ln);
+}
+.medirTexto {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	min-width: 0;
+}
+.puntos {
+	display: inline-flex;
+	gap: 4px;
+}
+.puntos > span {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--led-apagado);
+	transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.45, 1);
+}
+.puntos > span[data-hecho] {
+	background: var(--luz-led);
+	transform: scale(1.25);
+}
+
+/* ---------------------------------------------------------------- pie */
+.pie {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 0.88em;
+}
+
+/* ---------------------------------------------------------------- ventana estrecha */
+@media (max-width: 720px) {
+	.cuerpo {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+	.menu {
+		flex-direction: row;
+		overflow-x: auto;
+	}
+	.luz {
+		display: none;
+	}
+	.apartado {
+		flex: none;
+	}
+	.apartado[aria-selected="true"] {
+		background: var(--enc-fondo);
+	}
+	.resumen {
+		display: none;
+	}
+	.temas,
+	.letras {
+		grid-template-columns: 1fr;
+	}
+}

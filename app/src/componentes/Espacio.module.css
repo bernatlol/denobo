@@ -1,0 +1,70 @@
+.midiendo {
+	margin: 0;
+	color: var(--mu);
+}
+.espacio {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px 16px 6px;
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--p0), var(--p1) 50%);
+}
+.total {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 2px 16px;
+}
+.total > span {
+	color: var(--mu);
+}
+.barra {
+	display: flex;
+	gap: 2px;
+	height: 16px;
+	border-radius: var(--radio);
+	overflow: hidden;
+	background: color-mix(in srgb, var(--p0), #000 30%);
+}
+.barra > span {
+	flex: 1 0 2px;
+}
+.lista {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.lista li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+	padding: 5px 0;
+}
+.lista li + li {
+	border-top: 1px solid #ffffff12;
+}
+.color {
+	flex: none;
+	width: 11px;
+	height: 11px;
+	border-radius: 3px;
+}
+.nombre {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+.nombre > span {
+	color: var(--mu);
+	font-size: 0.88em;
+}
+.peso {
+	min-width: 5em;
+	text-align: right;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}

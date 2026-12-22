@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Las piezas de la pantalla del instalador. De aquí salen los PNG de img/ (cada elemento con id, en cinco tamaños):
+     node windows/instalador/dibujar.mjs -->
+<meta charset="utf-8" />
+<style>
+	@font-face {
+		font-family: Tiny5;
+		src: url(../../app/src/estilos/letras/tiny5.woff2);
+	}
+	@font-face {
+		font-family: Inter;
+		font-weight: 100 900;
+		src: url(../../app/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);
+	}
+	* {
+		box-sizing: border-box;
+	}
+	body {
+		margin: 20px;
+		background: #1b1d1f;
+		color: #f1f3f4;
+		font: 15px/1.3 Inter;
+	}
+	body > * {
+		margin-bottom: 20px;
+	}
+	#marca {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		width: 420px;
+		height: 64px;
+	}
+	#marca b {
+		display: block;
+		font: 50px/42px Tiny5;
+		letter-spacing: 2px;
+	}
+	#marca span {
+		color: #a6adb3;
+	}
+	.boton {
+		display: grid;
+		place-items: center;
+		width: 220px;
+		height: 50px;
+		border: 1px solid #a9c41f;
+		border-radius: 6px;
+		background: linear-gradient(#e6ff62, #d4f53c 45%, #b9d922);
+		color: #171a10;
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.gris {
+		width: 120px;
+		border-color: #131517;
+		background: linear-gradient(#34383c, #2a2d31);
+		color: #f1f3f4;
+		font-weight: 600;
+	}
+	.palanca {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 270px;
+		height: 32px;
+		font-weight: 500;
+	}
+	.palanca i {
+		width: 46px;
+		height: 26px;
+		padding: 2px;
+		border: 1px solid #131517;
+		border-radius: 13px;
+		background: #2a2d31;
+	}
+	.palanca i::after {
+		content: "";
+		display: block;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		background: #8b9298;
+	}
+	#palanca-si i {
+		background: linear-gradient(#e6ff62, #b9d922);
+		border-color: #a9c41f;
+	}
+	#palanca-si i::after {
+		margin-left: 20px;
+		background: #171a10;
+	}
+	.pistas {
+		position: relative;
+		width: 580px;
+		height: 172px;
+	}
+</style>
+<div id="marca">
+	<svg width="56" height="56" viewBox="0 0 4 5" shape-rendering="crispEdges" style="width: 45px">
+		<path fill="#d4f53c" d="M0 0h3v1H0zM0 4h3v1H0zM0 0h1v5H0zM3 1h1v3H3z" />
+	</svg>
+	<div><b>Denobo</b><span>Mashups hechos por ti, con tus canciones</span></div>
+</div>
+<div class="boton" id="instalar">Instalar</div>
+<div class="boton" id="abrir">Abrir Denobo</div>
+<div class="boton gris" id="cerrar">Cerrar</div>
+<div class="palanca" id="palanca-si"><i></i>Icono en el escritorio</div>
+<div class="palanca" id="palanca-no"><i></i>Icono en el escritorio</div>
+<svg class="pistas" id="pistas-gris"></svg>
+<svg class="pistas" id="pistas-color"></svg>
+<script>
+	// Cuatro pistas como las del Montaje: [empieza, mide] en compases de 32
+	const TROZOS = [
+		["#ff82ba", [[4, 8], [16, 6], [24, 6]]],
+		["#ffad3b", [[0, 12], [12, 10], [24, 8]]],
+		["#8c8cff", [[2, 10], [14, 8], [24, 7]]],
+		["#39cfdb", [[0, 8], [8, 4], [14, 10], [26, 6]]],
+	];
+	const alto = 37, hueco = 8, compas = 580 / 32;
+	const azar = (n) => { const x = Math.sin(n * 91.7) * 4375.5; return x - Math.floor(x); };
+	for (const gris of [true, false]) {
+		let s = "";
+		TROZOS.forEach(([color, lista], f) => {
+			const y = f * (alto + hueco);
+			s += `<rect x="0" y="${y}" width="580" height="${alto}" rx="4" fill="#16181a"/>`;
+			for (const [c, n] of lista) {
+				const x = c * compas + 1, w = n * compas - 2;
+				s += `<rect x="${x}" y="${y}" width="${w}" height="${alto}" rx="4" fill="${gris ? "#2a2d31" : color}"/>`;
+				for (let i = 5; i < w - 5; i += 4) {
+					const h = 5 + 22 * azar(f * 97 + c * 31 + i) * (0.55 + 0.45 * Math.abs(Math.sin(i / 23 + f)));
+					s += `<rect x="${x + i}" y="${y + (alto - h) / 2}" width="2" height="${h}" rx="1" fill="${gris ? "#3a3f44" : "#00000055"}"/>`;
+				}
+			}
+		});
+		document.getElementById(gris ? "pistas-gris" : "pistas-color").innerHTML = s;
+	}
+</script>

@@ -1,0 +1,5 @@
+Librerías de Visual C++ (msvcp140, vcruntime140, concrt140, vcomp140 y las suyas), de Microsoft, sin cambios y con su firma.
+
+Microsoft permite repartirlas junto a los programas que las necesitan («Distributable Code for Visual Studio»):
+https://learn.microsoft.com/visualstudio/releases/2022/redistribution
+Copyright (C) Microsoft Corporation. All rights reserved.

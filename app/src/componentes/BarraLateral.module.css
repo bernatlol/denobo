@@ -1,0 +1,120 @@
+/* Menú de la izquierda. Se encoge a iconos al mezclar, sin que los iconos cambien de sitio */
+.barra {
+	--ancho: 208px;
+	flex: none;
+	width: var(--ancho);
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 0 9px 10px;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--p1), #000 12%), color-mix(in srgb, var(--p1), #000 22%));
+	border-right: 1px solid var(--ln);
+	box-shadow: inset -1px 0 0 #ffffff0d;
+	overflow: hidden;
+	transition: width 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+	z-index: 21;
+}
+.barra[data-encogida="true"] {
+	--ancho: 60px;
+}
+.marca {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 54px;
+	flex: none;
+	padding-left: 6px;
+	color: var(--tx);
+	user-select: none;
+}
+:global(html[data-app]) .marca {
+	app-region: drag;
+}
+.nombre {
+	font-family: var(--fuente-marca);
+	font-size: 1.6em;
+	letter-spacing: var(--marca-espacio);
+	line-height: 1;
+	white-space: nowrap;
+	transition: opacity 0.16s;
+}
+.nombre > span {
+	display: inline-block;
+}
+.marca:hover .nombre > span {
+	animation: letra 0.42s cubic-bezier(0.3, 0.7, 0.4, 1.5);
+	animation-delay: calc(var(--i) * 35ms);
+	color: var(--logo);
+}
+@keyframes letra {
+	40% {
+		transform: translateY(-3px);
+	}
+}
+.menu {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.sitio {
+	position: relative;
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	height: 42px;
+	padding: 0 11px;
+	border: 1px solid transparent;
+	border-radius: var(--radio-grande);
+	background: none;
+	color: var(--mu);
+	font-weight: 600;
+	text-align: left;
+	white-space: nowrap;
+	transition:
+		color 0.12s,
+		background 0.12s;
+}
+.sitio > svg {
+	flex: none;
+}
+.sitio:hover {
+	color: var(--tx);
+	background: #ffffff0f;
+}
+.sitio[aria-current="page"] {
+	background: var(--enc-fondo);
+	border-color: var(--enc-borde);
+	box-shadow: var(--enc-sombra);
+	color: var(--sobre-acento);
+}
+.texto {
+	transition: opacity 0.16s;
+}
+.barra[data-encogida="true"] :is(.texto, .nombre) {
+	opacity: 0;
+}
+.numero {
+	margin-left: auto;
+	min-width: 20px;
+	padding: 1px 6px;
+	border-radius: 10px;
+	background: var(--acento);
+	color: var(--sobre-acento);
+	font-size: 0.78em;
+	font-weight: 700;
+	text-align: center;
+}
+.barra[data-encogida="true"] .numero {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+}
+.engranaje {
+	transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.45, 1);
+}
+.sitio:hover .engranaje {
+	transform: rotate(90deg);
+}

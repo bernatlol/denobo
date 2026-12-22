@@ -1,0 +1,82 @@
+.lista {
+	display: flex;
+	flex-direction: column;
+	margin: -12px 0;
+}
+.fila {
+	padding: 10px 2px;
+}
+.fila + .fila {
+	border-top: 1px solid #ffffff12;
+}
+.linea {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.play {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--ln);
+	border-radius: 50%;
+	background: var(--boton-fondo);
+	box-shadow: var(--relieve);
+	color: var(--acento);
+	transition: filter 0.12s;
+}
+.play:hover {
+	filter: brightness(1.2);
+}
+.fila[data-abierta="true"] .play {
+	background: var(--enc-fondo);
+	border-color: var(--enc-borde);
+	color: var(--sobre-acento);
+}
+.nombre {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+.nombre strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.nombre span {
+	font-size: 0.88em;
+}
+.reproductor {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 0 4px 50px;
+}
+.video {
+	max-width: 100%;
+	max-height: min(56vh, 560px);
+	border-radius: var(--radio-grande);
+	border: 1px solid var(--ln);
+	background: #000;
+	cursor: pointer;
+}
+.mandos {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+}
+.mandos input {
+	flex: 1;
+}
+.tiempo {
+	font-variant-numeric: tabular-nums;
+	color: var(--mu);
+	font-size: 0.9em;
+}

@@ -1,0 +1,36 @@
+# Tus datos: pesan mucho y las canciones tienen derechos de autor
+# (con «/» delante: solo las carpetas de la raíz, no el código que se llame igual)
+/biblioteca/
+/entrada/
+/exportados/
+/proyectos/
+/logs/
+/ajustes.json
+
+# Entornos y compilados
+servidor/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+app/node_modules/
+app/dist/
+app/tsconfig.tsbuildinfo
+
+# Audio, nunca al repositorio
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.opus
+
+# Copias de seguridad de tus proyectos
+/copias/
+
+# La aplicación de Windows ya montada, y las piezas de Microsoft que usa
+/windows/salida/
+/windows/webview2/
+/windows/cpu/
+
+/ventana/
+/ventana.txt

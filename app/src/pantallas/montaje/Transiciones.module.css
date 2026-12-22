@@ -1,0 +1,94 @@
+/* Fila de transiciones, debajo de las partes: una rayita con un botón donde se juntan dos trozos */
+.pista {
+	position: relative;
+	background-color: #1d2529;
+	box-shadow: inset 0 -1px 0 #000;
+}
+:global(.t-denobo) .pista {
+	background-color: #1f2123;
+}
+.sitio {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.boton {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 20px;
+	padding: 0;
+	border: 1px solid var(--ln);
+	border-radius: 10px;
+	background: var(--boton-fondo);
+	box-shadow: var(--relieve);
+	color: var(--acento);
+	transition:
+		filter 0.12s,
+		transform 0.12s;
+}
+.boton:hover {
+	filter: brightness(1.2);
+	transform: scale(1.08);
+}
+.boton[aria-expanded="true"] {
+	background: var(--enc-fondo);
+	border-color: var(--enc-borde);
+	color: var(--sobre-acento);
+}
+.elegir {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.elegir p {
+	margin: 0;
+	font-size: 0.9em;
+}
+.lista {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+.lista > :first-child {
+	grid-column: 1 / -1;
+}
+.opcion {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	padding: 7px 11px;
+	text-align: left;
+	border: 1px solid var(--ln);
+	border-radius: var(--radio);
+	background: var(--boton-fondo);
+	box-shadow: var(--relieve);
+	transition: filter 0.12s;
+}
+.opcion span {
+	font-size: 0.84em;
+	line-height: 1.35;
+}
+.opcion:hover:not(:disabled) {
+	filter: brightness(1.14);
+}
+.opcion[aria-pressed="true"] {
+	background: var(--enc-fondo);
+	border-color: var(--enc-borde);
+	color: var(--sobre-acento);
+}
+.opcion[aria-pressed="true"] span {
+	color: var(--sobre-acento);
+	opacity: 0.8;
+}
+.pie {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.9em;
+}

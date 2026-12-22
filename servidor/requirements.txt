@@ -1,0 +1,20 @@
+# PyTorch se instala antes y aparte, según el PC: docs/DESARROLLO.md
+# Las versiones exactas están en restricciones.txt
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+numpy
+scipy
+soundfile
+librosa
+pyloudnorm
+beat-this
+einops
+soxr
+rotary-embedding-torch
+tqdm
+audio-separator
+# audio-separator lo necesita y no lo pide. Sin tarjeta NVIDIA funciona igual, con el procesador
+onnxruntime-gpu
+pytest
+httpx

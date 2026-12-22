@@ -1,0 +1,90 @@
+/* Seguir con lo último: lo más grande de la pantalla */
+.seguir {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 20px;
+	padding: 20px 22px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p2), #fff 4%), var(--p1));
+	border: 1px solid var(--ln);
+	border-top: 4px solid var(--acento);
+	border-radius: var(--radio-grande);
+	box-shadow: 0 4px 14px #0005;
+}
+.seguir h2 {
+	margin: 0;
+	font-size: 1.5em;
+	line-height: 1.2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.seguir :global(.primario) {
+	min-height: 46px;
+	padding: 0 30px;
+	font-size: 1.05em;
+}
+.texto {
+	flex: 1 1 260px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.antetitulo {
+	color: var(--acento);
+	font-size: 0.86em;
+	font-weight: 700;
+}
+.parejas {
+	display: flex;
+	flex-direction: column;
+	margin: -12px 0;
+}
+.pareja {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 4px;
+}
+.pareja + .pareja {
+	border-top: 1px solid #ffffff12;
+}
+.pareja .texto {
+	gap: 1px;
+}
+.pareja .texto > :global(.suave) {
+	font-size: 0.88em;
+}
+.maneras {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+}
+.manera {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 20px;
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	background: var(--p1);
+	box-shadow: var(--relieve);
+	text-align: left;
+	line-height: 1.4;
+	transition: background 0.15s;
+}
+.manera:hover {
+	background: var(--p2);
+}
+.manera > svg {
+	width: 40px;
+	height: 40px;
+	margin-bottom: 8px;
+	color: var(--acento);
+}
+.manera > strong {
+	font-size: 1.2em;
+}

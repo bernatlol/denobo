@@ -1,0 +1,58 @@
+/* La D de bloques. Cada casilla es un rect de 1x1 y la animación solo cambia su «data-luz»:
+   sin transiciones suaves, para que se mueva a saltos, como una pantallita de píxeles. */
+.logo {
+	flex: none;
+	display: block;
+	overflow: visible;
+	fill: var(--logo, var(--acento));
+}
+.logo rect {
+	fill: var(--logo, var(--acento));
+}
+
+/* Lo que solo se ve mientras se mueve: el centro y las ondas */
+.logo [data-centro],
+.logo [data-onda] {
+	opacity: 0;
+}
+
+/* Luces */
+.logo [data-luz="cabeza"] {
+	fill: var(--logo-claro, var(--acento-claro));
+	opacity: 1;
+}
+.logo [data-luz="cola1"] {
+	opacity: 0.85;
+}
+.logo [data-luz="cola2"] {
+	opacity: 0.7;
+}
+.logo [data-luz="cola3"] {
+	opacity: 0.58;
+}
+.logo [data-luz="tenue"] {
+	opacity: 0.45;
+}
+.logo [data-luz="onda1"] {
+	opacity: 0.55;
+}
+.logo [data-luz="onda2"] {
+	opacity: 0.3;
+}
+.logo [data-luz="onda3"] {
+	opacity: 0.2;
+}
+.logo [data-luz="onda4"] {
+	opacity: 0.1;
+}
+.logo [data-luz="lleno"] {
+	opacity: 1;
+}
+
+/* Ondas: la D se aprieta en el golpe */
+.logo [data-cuerpo] {
+	transform-origin: 3px 3.5px;
+}
+.logo [data-cuerpo][data-apretada] {
+	transform: scale(0.92);
+}

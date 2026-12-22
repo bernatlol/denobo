@@ -1,0 +1,67 @@
+/* Menú del clic derecho: mismo aspecto que las listas de los desplegables. */
+.menu {
+	position: fixed;
+	z-index: 950;
+	min-width: 220px;
+	padding: 3px;
+	border-radius: var(--radio);
+	border: 1px solid #00000099;
+	background: linear-gradient(180deg, #2b363c, #20292e);
+	box-shadow:
+		inset 0 1px 0 #ffffff14,
+		0 10px 26px #000000b0;
+	outline: none;
+	user-select: none;
+	animation: abrir 0.1s ease-out;
+}
+.titulo {
+	padding: 5px 8px 4px;
+	font-size: 0.72em;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mu);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 280px;
+}
+.opcion {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 28px;
+	padding: 0 8px;
+	border-radius: 3px;
+	cursor: pointer;
+	color: var(--tx);
+	font-weight: 600;
+}
+.opcion[data-foco] {
+	background: var(--acento-suave);
+	color: var(--acento-claro);
+}
+.opcion[data-quita][data-foco] {
+	background: #ff5f4f33;
+	color: #ffb1a8;
+}
+.opcion[aria-disabled] {
+	opacity: 0.4;
+	cursor: default;
+}
+.texto {
+	flex: 1;
+	white-space: nowrap;
+}
+.raya {
+	height: 1px;
+	margin: 3px 4px;
+	background: #ffffff14;
+	box-shadow: 0 1px 0 #0006;
+}
+@keyframes abrir {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+}

@@ -1,0 +1,409 @@
+/* Cuánto va de la descarga. Registrada, para que se pueda animar */
+@property --avance {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 0%;
+}
+.bienvenida {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	overflow: hidden auto;
+	background: var(--bg);
+}
+/* En la aplicación de Windows, de aquí se arrastra la ventana */
+.asa {
+	flex: none;
+	height: 54px;
+}
+:global(html[data-app]) .asa {
+	app-region: drag;
+}
+.main {
+	flex: 1 0 auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(28px, 6vw, 110px);
+	width: 100%;
+	max-width: 1360px;
+	margin: 0 auto;
+	padding: 6px clamp(24px, 5vw, 72px) clamp(22px, 5vh, 56px);
+}
+.marca {
+	display: flex;
+	align-items: center;
+	/* El dibujo de la D trae una casilla de aire a la izquierda y dos a la derecha */
+	--d: clamp(76px, 9.3vw, 134px);
+	gap: 0;
+	margin: 0 0 clamp(18px, 4.5vh, 44px) calc(var(--d) / -7);
+	user-select: none;
+	animation: llega 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.marca > svg {
+	width: var(--d);
+	height: var(--d);
+	margin-right: calc(var(--d) / -9);
+}
+.nombre {
+	font-family: var(--fuente-marca);
+	font-size: clamp(52px, 6.4vw, 92px);
+	line-height: 0.8;
+	letter-spacing: var(--marca-espacio);
+}
+.dicho {
+	animation: llega 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards 0.08s;
+}
+.dicho h1 {
+	margin: 0 0 12px;
+	font-size: clamp(26px, 2.9vw, 40px);
+	font-weight: 700;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+.dicho p {
+	margin: 0 0 18px;
+	max-width: 46ch;
+	color: var(--mu);
+	font-size: 1.14em;
+	line-height: 1.5;
+}
+.enlace {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--mu);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--mu), transparent 55%);
+	text-underline-offset: 4px;
+}
+.enlace:hover {
+	color: var(--tx);
+	text-decoration-color: currentColor;
+}
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	animation: llega 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards 0.16s;
+}
+@keyframes llega {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+.grande {
+	min-height: 54px;
+	padding: 0 28px;
+	font-size: 1.14em;
+}
+.nota {
+	margin: 0;
+	color: var(--mu);
+	font-size: 0.95em;
+}
+.error {
+	margin: 0;
+	padding: 12px 16px;
+	border-left: 3px solid var(--nivel-fuerte);
+	border-radius: var(--radio);
+	background: var(--p0);
+	line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------- elegir la descarga */
+.opciones {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.opcion {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px 18px;
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	background: var(--p0);
+	transition:
+		background 0.15s,
+		box-shadow 0.15s;
+}
+label.opcion {
+	cursor: pointer;
+}
+label.opcion:hover {
+	background: var(--p1);
+}
+.opcion:has(input:checked) {
+	background: var(--p1);
+	box-shadow: 0 0 0 2px var(--acento);
+}
+.opcion:has(input:focus-visible) {
+	outline: 2px solid var(--tx);
+	outline-offset: 5px;
+}
+.opcion:has(input:not(:checked)) :is(.opcionNombre, .opcionDice) {
+	opacity: 0.72;
+}
+.opcionNombre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	font-size: 1.24em;
+	font-weight: 700;
+}
+.peso {
+	margin-left: auto;
+	color: var(--mu);
+	font-size: 0.8em;
+	font-weight: 600;
+}
+.chapa {
+	padding: 2px 9px;
+	border-radius: 9px;
+	background: var(--acento);
+	color: var(--sobre-acento);
+	font-size: 0.62em;
+}
+.opcionDice {
+	color: var(--mu);
+	line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- mientras baja */
+.tanto {
+	font-family: var(--fuente-marca);
+	font-size: clamp(110px, 15vw, 210px);
+	line-height: 0.74;
+	letter-spacing: 0;
+	color: var(--acento);
+	font-variant-numeric: tabular-nums;
+}
+.tanto > span {
+	margin-left: 0.12em;
+	color: var(--p3);
+	font-size: 0.5em;
+}
+.detalle {
+	margin: 8px 0 6px;
+	font-size: 1.1em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.botones {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+.botones > :last-child {
+	min-height: 54px;
+	padding: 0 22px;
+}
+
+/* ---------------------------------------------------------------- soltar las primeras */
+.soltar {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	padding: clamp(24px, 5vh, 48px) 24px;
+	border: 2px dashed #ffffff30;
+	border-radius: 10px;
+	background: #00000026;
+	box-shadow: var(--hundido);
+	text-align: center;
+	transition: border-color 0.15s;
+}
+.soltar > svg {
+	width: 58px;
+	fill: none;
+	stroke: var(--acento);
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	animation: sube 1s cubic-bezier(0.3, 0, 0.3, 1) infinite alternate;
+}
+@keyframes sube {
+	to {
+		transform: translateY(-6px);
+	}
+}
+.soltar > strong {
+	font-size: 1.35em;
+}
+.bienvenida[data-encima="true"] .soltar {
+	border-color: var(--acento);
+}
+.bienvenida[data-encima="true"]::after {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	border: 3px solid var(--acento);
+	border-radius: 10px;
+	pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- las cuatro pistas */
+.pistas {
+	--alto: clamp(34px, 6.6vh, 64px);
+	flex: none;
+	display: grid;
+	grid-template-columns: 128px 1fr;
+	border-top: 1px solid var(--ln);
+	background: color-mix(in srgb, var(--bg), #000 22%);
+}
+.nombres > span {
+	display: flex;
+	align-items: center;
+	height: var(--alto);
+	padding-left: 18px;
+	border-left: 4px solid var(--c);
+	border-bottom: 1px solid var(--ln);
+	background: var(--p1);
+	font-weight: 600;
+}
+.vias {
+	--avance: calc(var(--f) * 100%);
+	position: relative;
+	overflow: hidden;
+	transition: --avance 0.6s linear;
+	background: repeating-linear-gradient(90deg, #ffffff0b 0 1px, transparent 1px calc(100% / 16));
+}
+.capa {
+	position: relative;
+}
+.via {
+	position: relative;
+	height: var(--alto);
+	border-bottom: 1px solid var(--ln);
+}
+.trozo {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	border: 1px solid var(--bg);
+	border-radius: 5px;
+	overflow: hidden;
+	background: var(--p1);
+	animation: encaja 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) backwards calc(var(--orden) * 60ms + 0.1s);
+}
+@keyframes encaja {
+	from {
+		opacity: 0;
+		transform: translateX(calc(var(--de) * 90px));
+	}
+}
+.trozo svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.trozo path {
+	stroke: #ffffff1f;
+	stroke-width: 0.46;
+	fill: none;
+}
+.aColor {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 calc(100% - var(--avance)) 0 0);
+}
+.aColor .trozo {
+	background: var(--c);
+}
+.aColor .trozo path {
+	stroke: #00000070;
+}
+.raya {
+	position: absolute;
+	inset: 0;
+	transform: translateX(var(--avance));
+	opacity: 0;
+	transition: opacity 0.3s;
+	pointer-events: none;
+}
+.raya i {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -1px;
+	width: 2px;
+	background: var(--acento);
+}
+.raya i::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -5px;
+	border: 6px solid transparent;
+	border-top: 8px solid var(--acento);
+	border-bottom: 0;
+}
+/* Al elegir: la raya recorre el montaje y enciende lo que toca, para que se vea lo que va a ser */
+.bienvenida[data-paso="elegir"] .pistas[data-puestas="true"] .vias {
+	animation: recorre 9s linear infinite;
+}
+.bienvenida[data-paso="elegir"] .aColor {
+	clip-path: inset(0 calc(100% - var(--avance)) 0 calc(var(--avance) - 11%));
+}
+.bienvenida[data-paso="elegir"] .pistas[data-puestas="true"] .raya,
+.bienvenida[data-paso="bajar"] .raya {
+	opacity: 1;
+}
+@keyframes recorre {
+	from {
+		--avance: -1%;
+	}
+	to {
+		--avance: 112%;
+	}
+}
+/* Todo listo: las pistas laten a la vez, a 120 pulsos por minuto */
+.bienvenida[data-paso="canciones"] .aColor .trozo svg {
+	animation: late 1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.bienvenida[data-paso="canciones"] .aColor .via:nth-child(even) .trozo svg {
+	animation-delay: 0.5s;
+}
+@keyframes late {
+	0% {
+		transform: scaleY(0.72);
+	}
+	14% {
+		transform: scaleY(1.16);
+	}
+	100% {
+		transform: scaleY(0.72);
+	}
+}
+@media (max-width: 820px) {
+	.main {
+		grid-template-columns: 1fr;
+		gap: 26px;
+	}
+}
+@media (max-height: 700px) {
+	.marca {
+		margin-bottom: 14px;
+	}
+	.asa {
+		height: 40px;
+	}
+}
+
+/* Mientras se mira si toca: nada, salvo que tarde */
+.mirando {
+	height: 100vh;
+	animation: aparece 0s 1.5s both;
+}
+@keyframes aparece {
+	from {
+		visibility: hidden;
+	}
+}

@@ -1,0 +1,433 @@
+.pagina {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+}
+.ayuda {
+	margin: 0;
+	padding: 8px 14px 0;
+	color: var(--mu);
+	font-size: 0.88em;
+}
+.vacio {
+	margin: 10px 12px 0;
+	padding: 10px 14px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	border-left: 4px solid var(--acento);
+	background: linear-gradient(180deg, #121a1d, var(--lcd-fondo));
+	box-shadow: inset 0 2px 4px #000a;
+	color: var(--lcd-tx);
+}
+.vacio p {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------- mesa */
+.mesa {
+	display: grid;
+	gap: 8px;
+	padding: 10px 12px;
+	flex: 1;
+}
+.lado {
+	grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr);
+	grid-template-areas: "a c b";
+}
+.encima {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: "a" "c" "b";
+}
+@media (max-width: 1100px) {
+	.lado {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "a" "c" "b";
+	}
+}
+
+/* Cada plato y el centro: ventana con relieve y barra de título */
+.plato,
+.centro {
+	background: var(--p1);
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	box-shadow:
+		var(--relieve),
+		0 4px 14px #0005;
+	padding: 0 12px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+.centro {
+	grid-area: c;
+	padding-top: 12px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p1), #fff 3%), color-mix(in srgb, var(--p1), #000 8%));
+}
+.encima .centro,
+.lado .centro:not(:only-child) {
+	align-self: start;
+}
+.encima .centro {
+	flex-direction: row;
+	flex-wrap: wrap;
+}
+.encima .centro > * {
+	flex: 1 1 220px;
+}
+
+.cabezaPlato {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	margin: 0 -12px;
+	padding: 6px 8px 6px 12px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p3), #fff 4%), var(--p2));
+	border-bottom: 1px solid var(--ln);
+	border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+	box-shadow: inset 0 1px 0 #ffffff26;
+	text-shadow: 0 1px 0 #0008;
+}
+.cabezaPlato :global(.etq) {
+	background: var(--lcd-fondo);
+	box-shadow: inset 0 1px 2px #000a;
+	text-shadow: none;
+}
+.cabezaPlato :global(.mini) {
+	min-height: 30px;
+}
+.recortar {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-width: 0;
+}
+
+/* Onda de la canción, en una pantalla hundida */
+.onda {
+	position: relative;
+	height: 64px;
+	border-radius: 3px;
+	background: linear-gradient(180deg, #121a1d, var(--lcd-fondo));
+	border: 1px solid #0b1012;
+	box-shadow:
+		inset 0 2px 4px #000c,
+		0 1px 0 #ffffff1a;
+	overflow: hidden;
+	cursor: pointer;
+}
+.marcaParte {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-left: 1px solid #ffffff40;
+	padding: 2px 4px;
+	font-size: 0.68em;
+	font-weight: 700;
+	color: var(--lcd-suave);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	pointer-events: none;
+}
+.cabezal {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--led);
+	box-shadow: 0 0 3px var(--led);
+	pointer-events: none;
+}
+
+.titulito {
+	font-size: 0.7em;
+	font-weight: 800;
+	color: var(--mu);
+	margin-bottom: 6px;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	text-shadow: 0 1px 0 #0008;
+}
+.pads {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+}
+.centro .pads {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Pad: botón cuadrado con relieve que se enciende en el color de su plato */
+.pad {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 6px;
+	min-height: 64px;
+	padding: 7px 9px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p2), #fff 7%), color-mix(in srgb, var(--p2), #000 12%));
+	border: 1px solid var(--ln);
+	border-radius: var(--radio);
+	box-shadow:
+		var(--relieve),
+		0 1px 2px #0006;
+	color: var(--tx);
+	text-align: left;
+	text-shadow: 0 1px 0 #0008;
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+	transition:
+		background 0.08s,
+		box-shadow 0.12s,
+		transform 0.06s,
+		filter 0.1s;
+}
+.pad:hover:not(:disabled) {
+	filter: brightness(1.14);
+}
+.pad:active:not(:disabled) {
+	transform: translateY(1px) scale(0.98);
+	box-shadow: var(--hundido);
+}
+.pad[aria-pressed="true"] {
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--color), #fff 40%),
+		var(--color) 60%,
+		color-mix(in srgb, var(--color), #000 15%)
+	) !important;
+	border-color: color-mix(in srgb, var(--color), #000 55%) !important;
+	color: #141a1d;
+	text-shadow: 0 1px 0 #ffffff66;
+	box-shadow:
+		inset 0 1px 0 #ffffffb0,
+		0 0 3px color-mix(in srgb, var(--color) 70%, transparent);
+	animation: encenderPad 0.25s ease-out;
+}
+@keyframes encenderPad {
+	from {
+		filter: brightness(1.5);
+		box-shadow:
+			inset 0 1px 0 #fff,
+			0 0 3px var(--color);
+	}
+}
+.pad[aria-pressed="false"]:not(:disabled) .nombrePad {
+	color: var(--mu);
+	text-decoration: line-through;
+	text-decoration-color: color-mix(in srgb, var(--mu) 60%, transparent);
+}
+.centro .pad[aria-pressed="false"] .nombrePad,
+.pad[data-mantener] .nombrePad,
+.pad:not([aria-pressed]) .nombrePad {
+	text-decoration: none;
+	color: var(--tx);
+}
+.pad:disabled {
+	opacity: 0.45;
+}
+.nombrePad {
+	font-weight: 700;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 100%;
+}
+
+.sugerencia {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	padding: 8px 10px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	border-left: 4px solid var(--acento);
+	background: linear-gradient(180deg, #121a1d, var(--lcd-fondo));
+	box-shadow: inset 0 2px 4px #000a;
+	color: var(--lcd-tx);
+	font-size: 0.9em;
+}
+
+/* ---------------------------------------------------------------- centro */
+.cruce {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.deslizador {
+	width: 100%;
+	height: 30px;
+}
+.porcentajes {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.82em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	text-shadow: none;
+}
+.dosBotones {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+/* Reloj: pantallita con el compás y las luces del pulso */
+.reloj {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: center;
+	padding: 10px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	background: linear-gradient(180deg, #121a1d, var(--lcd-fondo));
+	box-shadow:
+		inset 0 2px 4px #000c,
+		0 1px 0 #ffffff1a;
+	color: var(--lcd-tx);
+	text-shadow: none;
+}
+.reloj :global(.suave) {
+	color: var(--lcd-suave);
+}
+.pulsos {
+	display: flex;
+	gap: 7px;
+}
+.pulsos i {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #5d6b4a, var(--led-apagado));
+	box-shadow: inset 0 1px 2px #000a;
+	transition: background 0.06s;
+}
+.pulsos i[data-activo="true"] {
+	background: radial-gradient(circle at 35% 30%, #f4ffd8, var(--led) 45%, #5da21c);
+	box-shadow: 0 0 3px var(--led);
+}
+.pulsos i:first-child[data-activo="true"] {
+	background: var(--luz-acento);
+	box-shadow: 0 0 3px var(--acento);
+}
+.cajaGrabar {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 12px;
+	border-radius: 3px;
+	border: 1px dashed #ffffff26;
+	background: #0000001f;
+	font-size: 0.88em;
+}
+.cajaGrabar[data-activo="true"] {
+	border: 1px solid var(--peligro);
+	background: color-mix(in srgb, var(--peligro) 14%, transparent);
+	box-shadow: 0 0 3px #ff5f4f55;
+	animation: latirRojo 1s ease-in-out infinite;
+}
+@keyframes latirRojo {
+	50% {
+		box-shadow: 0 0 3px #ff5f4f33;
+	}
+}
+.punto {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ffd6d0, var(--peligro) 50%, #a3271b);
+	box-shadow: 0 0 3px #ff5f4f88;
+}
+.grabando .punto {
+	animation: latir 1s ease-in-out infinite;
+}
+.grabando {
+	border-color: #6b1a12 !important;
+	box-shadow:
+		var(--relieve),
+		0 0 3px #ff5f4f66 !important;
+}
+@keyframes latir {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+/* ---------------------------------------------------------------- mapa del teclado */
+.mapa {
+	margin: 0 12px 12px;
+	padding: 0 12px 12px;
+	background: var(--p1);
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	box-shadow: var(--relieve);
+}
+.mapa > .titulito {
+	margin: 0 -12px 10px;
+	padding: 8px 12px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p3), #fff 4%), var(--p2));
+	border-bottom: 1px solid var(--ln);
+	border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+	box-shadow: inset 0 1px 0 #ffffff26;
+	color: var(--tx);
+}
+.mapaFilas {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	overflow-x: auto;
+}
+.fila {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+/* Teclas del teclado con relieve, el color de su plato en el borde de abajo */
+.tecla {
+	flex: none;
+	width: 46px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+	border-radius: 4px;
+	font-family: var(--mono);
+	font-weight: 700;
+	border: 1px solid var(--ln);
+	border-bottom: 4px solid var(--c, var(--ln));
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p2), #fff 10%), color-mix(in srgb, var(--p2), #000 8%));
+	box-shadow:
+		var(--relieve),
+		0 2px 3px #0006;
+	color: var(--c, var(--tx));
+	text-shadow: none;
+}
+.tecla[data-tipo="a"] {
+	--c: var(--cancion-1);
+}
+.tecla[data-tipo="b"] {
+	--c: var(--cancion-2);
+}
+.tecla[data-tipo="c"] {
+	--c: var(--acento);
+}
+.leyenda {
+	margin-left: 10px;
+	color: var(--mu);
+	font-size: 0.85em;
+	white-space: nowrap;
+}
+.siempre {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	align-items: center;
+	margin-top: 12px;
+	font-size: 0.9em;
+}

@@ -1,0 +1,54 @@
+.botones {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: 200;
+	display: flex;
+	height: var(--ventana-alto);
+	app-region: no-drag;
+	transition: opacity 0.2s;
+}
+.botones[data-inactiva]:not(:hover) {
+	opacity: 0.5;
+}
+.botones button {
+	display: grid;
+	place-items: center;
+	width: calc(var(--ventana-ancho) / 3);
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--tx);
+	transition:
+		background 0.12s,
+		color 0.12s;
+}
+.botones svg {
+	width: calc(13px / var(--zoom, 1));
+	height: calc(13px / var(--zoom, 1));
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.1;
+	transition: transform 0.2s cubic-bezier(0.3, 1.5, 0.45, 1);
+}
+.botones button:hover {
+	background: #ffffff17;
+	color: var(--tx);
+}
+.botones button:active svg {
+	transform: scale(0.8);
+}
+.botones .cerrar:hover {
+	background: #d8392d;
+	color: #fff;
+}
+.bordeArriba {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 201;
+	height: 5px;
+	cursor: ns-resize;
+	app-region: no-drag;
+}

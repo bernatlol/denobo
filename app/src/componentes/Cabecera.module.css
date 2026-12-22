@@ -1,0 +1,173 @@
+/* Barra de arriba: franja con relieve, como la barra de herramientas de un estudio.
+   Se mueve sin brillar: la pastilla del modo se desliza, las letras del nombre saltan y los iconos se animan. */
+.cabecera {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	min-height: 54px;
+	padding: 7px 14px;
+	background: var(--cab-fondo);
+	border-bottom: 1px solid var(--ln);
+	box-shadow: var(--cab-sombra);
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+/* En la aplicación de Windows la cabecera es también la barra de la ventana: se arrastra desde cualquier hueco
+   y deja sitio a la derecha para minimizar, maximizar y cerrar */
+:global(html[data-app]) .cabecera {
+	app-region: drag;
+	padding-right: calc(var(--ventana-ancho) + 10px);
+}
+:global(html[data-app]) .cabecera :is(button, input, label, a, .modos) {
+	app-region: no-drag;
+}
+.izq {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 0;
+	/* Lo único que se encoge es el nombre del mashup: nada se mete debajo de los botones */
+	min-width: min-content;
+}
+
+.titulo {
+	display: flex;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	flex: 1 1 0;
+	contain: inline-size;
+	min-width: 6em;
+	animation: entraTitulo 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) backwards 0.1s;
+}
+@keyframes entraTitulo {
+	from {
+		opacity: 0;
+		transform: translateX(-8px);
+	}
+}
+
+/* ---------------------------------------------------------------- cambio de modo: una pastilla que se desliza */
+.modos {
+	position: relative;
+	display: flex;
+	gap: 3px;
+	padding: 3px;
+	background: var(--modos-fondo);
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-pastilla);
+	box-shadow: var(--hundido-suave);
+	isolation: isolate;
+}
+.pastilla {
+	position: absolute;
+	top: 3px;
+	bottom: 3px;
+	left: 0;
+	width: calc(var(--w, 0) * 1px);
+	z-index: -1;
+	border-radius: calc(var(--radio-pastilla) - 2px);
+	background: var(--enc-fondo);
+	box-shadow: var(--enc-sombra);
+	/* Fuera del flujo: moverla no recoloca nada más de la barra */
+	transform: translateX(var(--x, 0));
+	transition:
+		transform 0.34s cubic-bezier(0.3, 1.25, 0.45, 1),
+		width 0.34s cubic-bezier(0.3, 1.25, 0.45, 1);
+}
+.pastilla[data-quieta] {
+	transition: none;
+}
+.modo {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: calc(var(--radio-pastilla) - 2px);
+	background: none;
+	color: var(--mu);
+	font-weight: 700;
+	white-space: nowrap;
+	transition:
+		color 0.2s,
+		transform 0.1s;
+}
+.modo:hover:not([aria-current]) {
+	color: var(--tx);
+	background: #ffffff0d;
+}
+.modo:active {
+	transform: scale(0.96);
+}
+.modo[aria-current="page"] {
+	color: var(--sobre-acento);
+	cursor: default;
+}
+.icoModo {
+	flex: none;
+}
+/* Iconos del modo: el plato gira y las tiras se mueven al pasar el ratón */
+.plato {
+	transform-origin: 5px 8px;
+}
+.modo:hover .plato,
+.modo[aria-current="page"] .plato {
+	animation: girar 1.6s linear infinite;
+}
+.modo[aria-current="page"] .plato {
+	animation-duration: 3.2s;
+}
+@keyframes girar {
+	to {
+		transform: rotate(360deg);
+	}
+}
+.tira {
+	transform-box: fill-box;
+}
+.modo:hover .tira {
+	animation: tira 0.5s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+.modo:hover .tira:nth-child(2) {
+	animation-delay: 60ms;
+}
+.modo:hover .tira:nth-child(3) {
+	animation-delay: 120ms;
+}
+@keyframes tira {
+	40% {
+		transform: translateX(2px);
+	}
+}
+
+/* ---------------------------------------------------------------- derecha */
+.der {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 8px;
+	flex: 1 1 0;
+	min-width: max-content;
+}
+.chispa {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.modo:hover .chispa {
+	animation: chispa 0.6s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+.modo:hover .chispa:nth-child(2) {
+	animation-delay: 90ms;
+}
+@keyframes chispa {
+	45% {
+		transform: scale(1.25) rotate(18deg);
+	}
+}

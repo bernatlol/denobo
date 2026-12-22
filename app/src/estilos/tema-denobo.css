@@ -1,0 +1,51 @@
+/* Tema «Denobo» (el que viene puesto): el mismo estudio que el Clásico (relieve, botones que se encienden, luces y
+   pantallitas), solo que con otros colores: gris carbón casi neutro y verde lima en vez de naranja.
+   Solo cambia colores; la forma de todo la pone global.css. */
+.t-denobo {
+	--bg: #1b1d1f;
+	--p0: #222528;
+	--p1: #2a2d31;
+	--p2: #363a3f;
+	--p3: #464b51;
+	--ln: #121315;
+	--tx: #eceeef;
+	--mu: #a3a8ad;
+
+	--acento: #d4f53c;
+	--acento-claro: #e9ff8f;
+	--acento-suave: #d4f53c26;
+	--acento-brillo: #d4f53c40;
+	--acento-oscuro: #a9cc12;
+	--sobre-acento: #1c2300;
+	--enc-fondo: linear-gradient(180deg, #ecff9a, #d4f53c 55%, #a9cc12);
+	--enc-borde: #4a5a00;
+	--enc-sombra: inset 0 1px 0 #fbffe0, inset 0 -1px 0 #86a40a, 0 0 3px var(--acento-brillo);
+	--luz-acento: radial-gradient(circle at 35% 30%, #fbffe0, var(--acento) 45%, #7f9a08);
+	--luz-led: radial-gradient(circle at 35% 30%, #fbffe0, var(--led) 45%, #7f9a08);
+	--peligro: #ff5a4e;
+	--bien: #c6ee3a;
+	--led: #d4f53c;
+	--led-apagado: #2e3519;
+	--lcd-fondo: #121416;
+	--lcd-tx: #e6f2c8;
+	--lcd-suave: #85907a;
+
+	/* Ningún color de canción ni de pieza se parece al lima */
+	--cancion-1: #5ab8ff;
+	--cancion-2: #ffc94a;
+	--cancion-3: #ff7a5c;
+	--cancion-4: #c69cff;
+	--pieza-voz: #ff82ba;
+	--pieza-bateria: #ffad3b;
+	--pieza-bajo: #8c8cff;
+	--pieza-melodia: #39cfdb;
+
+	--nivel-bien: #c6ee3a;
+	--nivel-fuerte: #ffc94a;
+	--nivel-mucho: #ff5a4e;
+	--onda-vivo: #e6f2c8;
+}
+html.t-denobo,
+html.t-denobo body {
+	background: #1b1d1f;
+}

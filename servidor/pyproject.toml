@@ -1,0 +1,12 @@
+[project]
+name = "estudio-mashups-servidor"
+version = "0.2.0"
+description = "Servidor local del estudio de mashups: importa, separa y analiza canciones."
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 140

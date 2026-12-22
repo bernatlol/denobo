@@ -1,0 +1,431 @@
+.pagina {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	background: var(--bg);
+}
+.main {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 12px;
+	max-width: 1400px;
+	width: 100%;
+	margin: 0 auto;
+}
+.buscar {
+	flex: 1 1 320px;
+	max-width: 460px;
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+.buscar svg {
+	position: absolute;
+	left: 12px;
+	stroke: var(--lcd-suave);
+}
+.buscar input {
+	width: 100%;
+	min-height: 38px;
+	padding: 0 14px 0 36px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	background: linear-gradient(180deg, #121a1d, var(--lcd-fondo));
+	box-shadow:
+		inset 0 2px 4px #000c,
+		0 1px 0 #ffffff1a;
+	color: var(--lcd-tx);
+}
+.buscar input::placeholder {
+	color: var(--lcd-suave);
+}
+.buscar input:focus {
+	outline: none;
+	border-color: var(--acento);
+	box-shadow:
+		inset 0 2px 4px #000c,
+		0 0 3px var(--acento-brillo);
+}
+/* Zona para soltar canciones: hueco hundido con borde de puntos */
+.soltar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 16px;
+	border: 2px dashed #ffffff26;
+	border-radius: var(--radio-grande);
+	background: #00000026;
+	box-shadow: var(--hundido);
+	transition:
+		border-color 0.15s,
+		background-color 0.15s,
+		box-shadow 0.15s;
+}
+.soltar > svg {
+	filter: none;
+}
+.encima {
+	border-color: var(--acento);
+	background: var(--acento-suave);
+	box-shadow:
+		var(--hundido),
+		0 0 3px var(--acento-brillo);
+	animation: latirBorde 0.9s ease-in-out infinite;
+}
+@keyframes latirBorde {
+	50% {
+		border-color: var(--acento-claro);
+	}
+}
+.enlace {
+	background: none;
+	border: 0;
+	padding: 0;
+	color: var(--acento);
+	text-decoration: underline;
+}
+/* Sugerencia de pareja: pantallita con borde naranja */
+.pareja {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 14px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	border-left: 4px solid var(--acento);
+	background: linear-gradient(180deg, #121a1d, var(--lcd-fondo));
+	box-shadow:
+		inset 0 2px 4px #000a,
+		0 1px 0 #ffffff14;
+	color: var(--lcd-tx);
+}
+.pareja strong {
+	color: var(--acento-claro);
+}
+/* Cada sección es una ventana con su barra de título */
+.seccion {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0 12px 12px;
+	background: var(--p1);
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	box-shadow:
+		var(--relieve),
+		0 4px 14px #0005;
+	animation: abrirSeccion 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.05) backwards;
+}
+.seccion + .seccion {
+	animation-delay: 0.06s;
+}
+@keyframes abrirSeccion {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+.cabeceraSeccion {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 -12px;
+	padding: 6px 12px;
+	min-height: 42px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p3), #fff 4%), var(--p2));
+	border-bottom: 1px solid var(--ln);
+	border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+	box-shadow: inset 0 1px 0 #ffffff26;
+}
+.cabeceraSeccion h2 {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	text-shadow: 0 1px 0 #0008;
+}
+.cabeceraSeccion > :global(.suave) {
+	font-size: 0.8em;
+	padding: 1px 7px;
+	border-radius: 3px;
+	background: var(--lcd-fondo);
+	color: var(--lcd-tx);
+	box-shadow: inset 0 1px 2px #000a;
+}
+.cabeceraSeccion :global(.boton) {
+	align-self: center;
+	min-height: 32px;
+	margin-left: auto;
+}
+.rejillaMashups {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+	gap: 8px;
+}
+.mashup {
+	position: relative;
+	display: flex;
+}
+/* Mashup guardado: como un archivo de proyecto, con su icono */
+.abrirMashup {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	text-align: left;
+	padding: 12px 44px 12px 54px;
+	border-radius: var(--radio);
+	border: 1px solid var(--ln);
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Cpath d='M2 2h15l7 7v19H2z' fill='%23263136' stroke='%23ff9a2e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M17 2v7h7' fill='none' stroke='%23ff9a2e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 22V14M11 22V11M15 22v-6M19 22v-4' stroke='%23ffc277' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+		16px 50% no-repeat,
+		linear-gradient(180deg, color-mix(in srgb, var(--p2), #fff 8%), color-mix(in srgb, var(--p2), #000 8%));
+	box-shadow:
+		var(--relieve),
+		0 1px 2px #0005;
+	transition:
+		filter 0.12s,
+		transform 0.12s,
+		box-shadow 0.15s;
+}
+.abrirMashup:hover {
+	filter: brightness(1.1);
+	transform: translateY(-1px);
+	box-shadow:
+		var(--relieve),
+		0 6px 14px #0007,
+		0 0 0 1px var(--acento);
+}
+.abrirMashup:active {
+	transform: translateY(1px);
+	box-shadow: var(--hundido);
+}
+.nombreMashup {
+	font-size: 1.02em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-shadow: 0 1px 0 #0008;
+}
+.quitarMashup {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 26px;
+	height: 26px;
+	border: 1px solid var(--ln);
+	border-radius: 3px;
+	background: linear-gradient(180deg, var(--p3), var(--p2));
+	box-shadow: var(--relieve);
+	color: var(--tx);
+	font-size: 1.15em;
+	line-height: 1;
+	transition: background 0.12s;
+}
+.quitarMashup:hover {
+	background: linear-gradient(180deg, #ff7a6a, #d9493a);
+	color: #fff;
+}
+.rejilla {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+	gap: 8px;
+}
+/* Canción: como un canal con relieve, su color arriba y una luz de estado */
+.tarjeta {
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--radio);
+	border: 1px solid var(--ln);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p2), #fff 5%), color-mix(in srgb, var(--p2), #000 10%));
+	box-shadow:
+		var(--relieve),
+		0 2px 4px #0005;
+	overflow: visible;
+	transition:
+		transform 0.14s,
+		box-shadow 0.15s,
+		filter 0.12s;
+}
+.tarjeta:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		var(--relieve),
+		0 8px 18px #0007;
+}
+.tarjeta[data-elegida="true"] {
+	box-shadow:
+		var(--relieve),
+		0 0 0 2px var(--acento),
+		0 0 3px var(--acento-brillo);
+}
+.tarjeta > div:first-child {
+	height: 6px !important;
+	border-radius: 3px 3px 0 0;
+	box-shadow:
+		inset 0 1px 0 #ffffff66,
+		inset 0 -1px 0 #0005;
+}
+.cuerpo {
+	padding: 10px 12px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	flex: 1;
+}
+.nombre {
+	font-size: 1.02em;
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-shadow: 0 1px 0 #0008;
+}
+/* La etiqueta de estado lleva delante su luz */
+.tarjeta :global(.etq) {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	background: var(--lcd-fondo);
+	border-color: #0b1012 !important;
+	box-shadow: inset 0 1px 2px #000a;
+}
+.tarjeta :global(.etq)::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow: 0 0 3px currentColor;
+}
+.tarjeta[data-estado="preparando"] :global(.etq)::before,
+.tarjeta[data-estado="separando"] :global(.etq)::before,
+.tarjeta[data-estado="analizando"] :global(.etq)::before,
+.tarjeta[data-estado="en_cola"] :global(.etq)::before {
+	animation: parpadear 0.8s steps(2, jump-none) infinite;
+}
+@keyframes parpadear {
+	50% {
+		opacity: 0.2;
+	}
+}
+/* Las cuatro piezas, como botones de paso encendidos en su color */
+.pieza {
+	font-size: 0.76em;
+	font-weight: 700;
+	padding: 3px 8px;
+	border-radius: 2px;
+	color: #1a1114;
+	text-shadow: 0 1px 0 #ffffff55;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--c), #fff 25%), var(--c));
+	border: 1px solid color-mix(in srgb, var(--c), #000 50%);
+	box-shadow: inset 0 1px 0 #ffffff80;
+}
+.pieza:nth-child(1) {
+	--c: var(--pieza-voz);
+}
+.pieza:nth-child(2) {
+	--c: var(--pieza-bateria);
+}
+.pieza:nth-child(3) {
+	--c: var(--pieza-bajo);
+}
+.pieza:nth-child(4) {
+	--c: var(--pieza-melodia);
+}
+.puntos {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 3px;
+	border: 1px solid var(--ln);
+	background: linear-gradient(180deg, var(--p3), var(--p2));
+	box-shadow: var(--relieve);
+	color: var(--tx);
+}
+.puntos:hover {
+	filter: brightness(1.15);
+}
+.menu {
+	position: absolute;
+	right: 0;
+	top: 34px;
+	z-index: 10;
+	min-width: 200px;
+	display: flex;
+	flex-direction: column;
+	padding: 3px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	background: linear-gradient(180deg, var(--p2), color-mix(in srgb, var(--p2), #000 10%));
+	box-shadow:
+		var(--relieve),
+		0 10px 30px #0009;
+	animation: abrirMenu 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+	transform-origin: top right;
+}
+@keyframes abrirMenu {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+.menu button {
+	text-align: left;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 2px;
+	background: none;
+	font-weight: 500;
+}
+.menu button:hover {
+	background: var(--enc-fondo);
+	color: var(--sobre-acento);
+}
+.abajo {
+	position: relative;
+	z-index: 5;
+}
+.pie {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+	background: linear-gradient(180deg, var(--p2), color-mix(in srgb, var(--p1), #000 6%));
+	border-top: 1px solid var(--ln);
+	box-shadow:
+		inset 0 1px 0 #ffffff1c,
+		0 -4px 12px #0006;
+}
+.campo {
+	min-height: 40px;
+	padding: 0 12px;
+	border-radius: 3px;
+	border: 1px solid #0b1012;
+	background: var(--lcd-fondo);
+	box-shadow: var(--hundido);
+	color: var(--lcd-tx);
+}
+
+/* Tema Denobo: el mismo icono del mashup, en lima */
+:global(.t-denobo) .abrirMashup {
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Cpath d='M2 2h15l7 7v19H2z' fill='%23222528' stroke='%23d4f53c' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M17 2v7h7' fill='none' stroke='%23d4f53c' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 22V14M11 22V11M15 22v-6M19 22v-4' stroke='%23e9ff8f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+		16px 50% no-repeat,
+		linear-gradient(180deg, color-mix(in srgb, var(--p2), #fff 8%), color-mix(in srgb, var(--p2), #000 8%));
+}
+.aviso {
+	padding: 12px 15px;
+	border: 1px solid var(--ln);
+	border-left: 3px solid var(--acento);
+	border-radius: var(--radio);
+	background: var(--p1);
+}

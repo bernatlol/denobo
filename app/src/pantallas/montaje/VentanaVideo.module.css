@@ -1,0 +1,128 @@
+/* Ventana de exportar un vídeo: dos tarjetas con su muestra, y debajo las opciones en filas sencillas. */
+.grupo {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.titulo {
+	padding: 0;
+	margin-bottom: 8px;
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mu);
+}
+.tarjetas {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+.tarjeta {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+	padding: 10px;
+	text-align: left;
+	font: inherit;
+	color: var(--tx);
+	cursor: pointer;
+	border: 1px solid var(--ln);
+	border-radius: var(--radio-grande);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--p1), #fff 4%), color-mix(in srgb, var(--p1), #000 12%));
+	box-shadow: var(--relieve);
+	transition:
+		border-color 0.12s,
+		box-shadow 0.15s,
+		filter 0.12s;
+}
+.tarjeta:hover:not(:disabled) {
+	filter: brightness(1.08);
+}
+.tarjeta[aria-pressed="true"] {
+	border-color: var(--acento);
+	box-shadow:
+		0 0 0 1px var(--acento),
+		0 0 3px var(--acento-brillo);
+}
+.tarjeta:disabled {
+	cursor: default;
+	opacity: 0.7;
+}
+.tarjeta:focus-visible {
+	outline: 2px solid var(--acento);
+	outline-offset: 2px;
+}
+.muestra {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 176px;
+	border-radius: 4px;
+	background: #12181b;
+	box-shadow: var(--hundido);
+	overflow: hidden;
+}
+.lienzo {
+	display: block;
+	max-width: 100%;
+}
+.nombreTarjeta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+}
+.textoTarjeta {
+	font-size: 0.86em;
+	line-height: 1.35;
+}
+.fila {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+.compas {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.compas input {
+	width: 5.5em;
+}
+.dos {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+.campo {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+.campo span {
+	font-size: 0.9em;
+}
+.avance {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.nota {
+	margin: 0;
+	font-size: 0.88em;
+	line-height: 1.4;
+}
+.botones {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+}
